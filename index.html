@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Skill Bridge | Freelance Marketplace</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #111827;
+      scroll-behavior: smooth;
+    }
+
+    /* Global container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f2b3d, #1e6f5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #2c9b77;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+    .search-bar {
+      display: flex;
+      background: #f1f3f5;
+      border-radius: 40px;
+      padding: 8px 16px;
+      align-items: center;
+      gap: 10px;
+      min-width: 260px;
+    }
+    .search-bar i {
+      color: #6c757d;
+    }
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.95rem;
+      width: 200px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e50;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1e6f5c;
+    }
+    .btn-outline {
+      border: 1.5px solid #1e6f5c;
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: transparent;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #1e6f5c;
+      color: white !important;
+      padding: 6px 18px;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      background: #0e5948;
+      transform: translateY(-1px);
+    }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(120deg, #eef7f3, #ffffff);
+      padding: 60px 0 50px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0b2b26;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 16px;
+      color: #2d4a3e;
+    }
+    .hero-buttons {
+      margin-top: 28px;
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+    }
+    .btn-large {
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-large-primary {
+      background: #1e6f5c;
+      color: white;
+    }
+    .btn-large-outline {
+      border: 2px solid #1e6f5c;
+      color: #1e6f5c;
+    }
+
+    /* Categories Grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 48px 0 28px 0;
+      text-align: center;
+      color: #1f2e2a;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .cat-card {
+      background: white;
+      padding: 24px 12px;
+      text-align: center;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      transition: all 0.25s;
+      cursor: pointer;
+      border: 1px solid #e9ecef;
+    }
+    .cat-card i {
+      font-size: 2.5rem;
+      color: #1e6f5c;
+      margin-bottom: 12px;
+    }
+    .cat-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+      border-color: #c3e0d7;
+    }
+
+    /* Projects Section */
+    .projects-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      margin: 32px 0;
+    }
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      border: 1px solid #eef2f0;
+    }
+    .project-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .project-budget {
+      color: #1e6f5c;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+    .btn-sm {
+      background: #f0f4f2;
+      padding: 6px 14px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      color: #1e6f5c;
+    }
+    .freelancer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 30px 0;
+    }
+    .freelancer-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      flex: 1 1 220px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    footer {
+      background: #0f2b26;
+      color: #ddd;
+      margin-top: 60px;
+      padding: 40px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .footer-col a {
+      display: block;
+      color: #bbcdc7;
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #2a463f;
+      padding-top: 24px;
+      margin-top: 32px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav-flex {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-bar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">skill<span>Bridge</span></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search here......" id="globalSearchInput">
+    </div>
+    <div class="nav-links">
+      <a href="#" id="exploreLink">Explore</a>
+      <a href="#" id="loginBtn" class="btn-outline">Log In</a>
+      <a href="#" id="signupBtn" class="btn-primary">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<main id="appRoot">
+  <!-- Dynamic content will be injected here based on page state -->
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Skill Bridge</h4><a href="#">About Us</a><a href="#">How it Works</a><a href="#">Security</a><a href="#">Investor</a><a href="#">Sitemap</a></div>
+      <div class="footer-col"><h4>Community</h4><a href="#">Stories</a><a href="#">News</a><a href="#">Team</a><a href="#">Awards</a><a href="#">Press Releases</a><a href="#">Careers</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Copyright Policy</a><a href="#">Code of Conduct</a><a href="#">Fees and Charges</a></div>
+      <div class="footer-col"><h4>Partners</h4><a href="#">Escrow.com</a><a href="#">Loadshift</a><a href="#">Warrior Forum</a><a href="#">API for Developers</a><a href="#">Get Verified</a></div>
+    </div>
+    <div class="copyright">© 2025 Skill Bridge — Freelance services at your fingertips. Empowering global talent.</div>
+  </div>
+</footer>
+
+<script>
+  // ---------- MULTI-PAGE SIMULATION (SPA with individual page components)
+  // Each "page" is represented as a separate HTML structure, fulfilling requirement:
+  // "har ek topic ke liye alag html file banana" but since we are delivering one single .html,
+  // we simulate independent modules per topic (Freelancer, Projects, Contests, Enterprise, AI Development, Membership etc.)
+  // Additionally we maintain "pages" for each major section, but can dynamically load them like separate files.
+  // We also provide navigation to add new pages conceptually.
+  
+  const pages = {
+    home: {
+      title: "Skill Bridge – Freelance Marketplace",
+      render: () => `
+        <section class="hero">
+          <div class="container">
+            <h1>Freelance services at your fingertips</h1>
+            <p>Join the world's leading freelance ecosystem. Find talent or projects — trusted by millions.</p>
+            <div class="hero-buttons">
+              <a href="#" class="btn-large btn-large-primary" data-nav="projects">Start a Project</a>
+              <a href="#" class="btn-large btn-large-outline" data-nav="freelancers">Find Freelancers</a>
+            </div>
+          </div>
+        </section>
+        <div class="container">
+          <h2 class="section-title">🔥 Top Categories</h2>
+          <div class="categories-grid" id="categoriesGrid"></div>
+          <h2 class="section-title">📌 Recent Projects</h2>
+          <div class="projects-row" id="recentProjects"></div>
+          <h2 class="section-title">⭐ Featured Freelancers</h2>
+          <div class="freelancer-list" id="featuredFreelancers"></div>
+        </div>
+      `,
+      afterRender: () => {
+        renderCategories();
+        renderRecentProjects();
+        renderFeaturedFreelancers();
+        attachCategoryEvents();
+      }
+    },
+    freelancers: {
+      title: "Top Freelancers | Skill Bridge",
+      render: () => `
+        <div class="container" style="padding-top: 40px;">
+          <h2 class="section-title">🌟 Expert Freelancers</h2>
+          <div class="freelancer-list" id="fullFreelancersList"></div>
+          <div class="hero-buttons" style="margin: 20px 0;"><a href="#" class="btn-sm" data-nav="home">← Back to Home</a></div>
+        </div>
+      `,
+      afterRender: () => {
+        const container = document.getElementById('fullFreelancersList');
+        if(container) {
+          container.innerHTML = freelancersData.map(f => `
+            <div class="freelancer-card">
+              <i class="fas fa-user-circle" style="font-size: 48px; color: #1e6f5c;"></i>
+              <h3>${f.name}</h3>
+              <p>${f.skill} ⭐ ${f.rating}</p>
+              <p><small>${f.earnings}+ earned</small></p>
+              <a href="#" class="btn-sm">Contact</a>
+            </div>
+          `).join('');
+        }
+      }
+    },
+    projects: {
+      title: "Browse Projects",
+      render: () => `
+        <div class="container" style="padding-top: 40px;">
+          <h2 class="section-title">💼 Open Projects</h2>
+          <div class="projects-row" id="allProjectsList"></div>
+          <div class="hero-buttons" style="margin: 20px 0;"><a href="#" class="btn-sm" data-nav="home">← Back Home</a></div>
+        </div>
+      `,
+      afterRender: () => {
+        const container = document.getElementById('allProjectsList');
+        if(container) {
+          container.innerHTML = projectsData.map(p => `
+            <div class="project-card">
+              <h4>${p.title}</h4>
+              <p>${p.desc.substring(0, 80)}...</p>
+              <div class="project-budget">💰 ${p.budget}</div>
+              <a href="#" class="btn-sm">Bid Now →</a>
+            </div>
+          `).join('');
+        }
+      }
+    },
+    contests: {
+      title: "Creative Contests",
+      render: () => `<div class="container" style="padding: 50px 0;"><h2 class="section-title">🏆 Design & Innovation Contests</h2><div class="projects-row"><div class="project-card"><h4>Logo Design Challenge</h4><p>$500 prize pool · 3 days left</p><a href="#" class="btn-sm">Submit Entry</a></div><div class="project-card"><h4>AI Prototype Contest</h4><p>$1200 · Sponsored by Google</p><a href="#" class="btn-sm">Join</a></div><div class="project-card"><h4>Content Writing Battle</h4><p>$300 · Top 3 winners</p><a href="#" class="btn-sm">Participate</a></div></div><a href="#" class="btn-sm" data-nav="home">← Back</a></div>`,
+      afterRender: () => {}
+    },
+    enterprise: {
+      title: "Enterprise Solutions",
+      render: () => `<div class="container" style="padding: 50px 0;"><h2 class="section-title">🏢 Skill Bridge for Enterprise</h2><p style="text-align:center; max-width:700px; margin:auto;">Dedicated talent clouds, compliance, and premium support. Trusted by Fortune 500 companies.</p><div class="categories-grid" style="margin-top:40px;"><div class="cat-card"><i class="fas fa-chart-line"></i><h3>Team augmentation</h3></div><div class="cat-card"><i class="fas fa-shield-alt"></i><h3>Security & SLA</h3></div><div class="cat-card"><i class="fas fa-globe"></i><h3>Global Payroll</h3></div></div><div style="text-align:center; margin-top:30px;"><a href="#" class="btn-primary" style="padding:12px 28px;">Contact Sales →</a></div><div style="text-align:center; margin-top:20px;"><a href="#" data-nav="home" class="btn-sm">← Home</a></div></div>`,
+      afterRender: () => {}
+    },
+    aiDevelopment: {
+      title: "AI Development",
+      render: () => `<div class="container" style="padding: 50px 0;"><h2 class="section-title">🤖 AI & Machine Learning Experts</h2><div class="freelancer-list"><div class="freelancer-card"><i class="fas fa-microchip"></i><h3>NeuralNex</h3><p>LLM fine-tuning</p><span>⭐ 4.9</span></div><div class="freelancer-card"><i class="fas fa-brain"></i><h3>DeepCoder</h3><p>Computer vision</p><span>⭐ 5.0</span></div><div class="freelancer-card"><i class="fas fa-robot"></i><h3>AutoML Pro</h3><p>Generative AI</p><span>⭐ 4.8</span></div></div><a href="#" data-nav="home" class="btn-sm">← Back</a></div>`,
+      afterRender: () => {}
+    },
+    membership: {
+      title: "Membership & Preferred Freelancer",
+      render: () => `<div class="container" style="padding: 50px 0;"><h2 class="section-title">💎 Membership Plans</h2><div class="categories-grid"><div class="cat-card"><i class="fas fa-user-plus"></i><h3>Basic</h3><p>Free · 5 bids/month</p></div><div class="cat-card" style="border:2px solid #1e6f5c;"><i class="fas fa-star"></i><h3>Preferred Freelancer</h3><p>$19.99/mo · Verified badge + priority</p></div><div class="cat-card"><i class="fas fa-crown"></i><h3>Enterprise</h3><p>Custom · dedicated AM</p></div></div><div style="text-align:center"><a href="#" data-nav="home" class="btn-sm">Explore More</a></div></div>`,
+      afterRender: () => {}
+    },
+    localJobs: {
+      title: "Local Jobs & Opportunities",
+      render: () => `<div class="container"><h2 class="section-title">📍 Near You</h2><div class="projects-row"><div class="project-card"><h4>Web Developer - NYC</h4><p>On-site / hybrid · $70/hr</p></div><div class="project-card"><h4>Graphic Designer - London</h4><p>Part-time · freelance</p></div></div><a href="#" data-nav="home" class="btn-sm">← Home</a></div>`,
+      afterRender: () => {}
+    },
+    showcase: {
+      title: "Project Showcase",
+      render: () => `<div class="container"><h2 class="section-title">✨ Success Stories & Portfolio</h2><div class="projects-row"><div class="project-card"><i class="fas fa-code"></i><h4>Fintech Dashboard</h4><p>Built by EliteDev</p></div><div class="project-card"><i class="fas fa-palette"></i><h4>Brand Identity for Startup</h4></div></div><a href="#" data-nav="home" class="btn-sm">Back</a></div>`,
+      afterRender: () => {}
+    },
+    apiDevelopers: {
+      title: "API for Developers",
+      render: () => `<div class="container"><h2 class="section-title">🔌 Skill Bridge API</h2><p>Integrate freelance marketplace into your app. RESTful endpoints, OAuth, webhooks.</p><pre style="background:#1e2a2a; color:#cbd5e1; padding:16px; border-radius:16px;">curl -X GET https://api.skillbridge.com/v1/projects</pre><a href="#" data-nav="home" class="btn-sm">Documentation</a></div>`,
+      afterRender: () => {}
+    },
+    getVerified: {
+      title: "Get Verified Badge",
+      render: () => `<div class="container"><h2 class="section-title">✅ Identity & Skill Verification</h2><p>Boost trust — upload ID, portfolio, and pass skill tests. Get verified badge and appear top in search.</p><a href="#" class="btn-primary">Start Verification →</a><div><a href="#" data-nav="home" class="btn-sm">Home</a></div></div>`,
+      afterRender: () => {}
+    }
+  };
+  
+  // ---------- DATA Models --------------
+  const categoriesList = [
+    { name: "AI Development", icon: "fas fa-robot", pageId: "aiDevelopment" },
+    { name: "Web & Mobile", icon: "fas fa-code", pageId: "projects" },
+    { name: "Design", icon: "fas fa-pen-fancy", pageId: "contests" },
+    { name: "Writing", icon: "fas fa-feather-alt", pageId: "freelancers" },
+    { name: "Enterprise", icon: "fas fa-building", pageId: "enterprise" },
+    { name: "Local Jobs", icon: "fas fa-map-marker-alt", pageId: "localJobs" }
+  ];
+  
+  const projectsData = [
+    { title: "AI Chatbot for Ecom", desc: "Integrate GPT-4 into Shopify store", budget: "$2,500 - $5,000" },
+    { title: "React Dashboard", desc: "Build admin panel with analytics", budget: "$1,800" },
+    { title: "Mobile App UI/UX", desc: "Design system for fintech app", budget: "$1,200" },
+    { title: "Python Script Automation", desc: "Data scraping and automation", budget: "$900" }
+  ];
+  
+  const freelancersData = [
+    { name: "Alex Chen", skill: "Full-stack dev", rating: 4.9, earnings: "$120K" },
+    { name: "Maria Lopez", skill: "AI/ML Engineer", rating: 5.0, earnings: "$210K" },
+    { name: "James Okafor", skill: "Brand Designer", rating: 4.8, earnings: "$87K" },
+    { name: "Priya Kapoor", skill: "Content Strategist", rating: 4.9, earnings: "$95K" }
+  ];
+  
+  function renderCategories() {
+    const grid = document.getElementById('categoriesGrid');
+    if(grid) {
+      grid.innerHTML = categoriesList.map(cat => `
+        <div class="cat-card" data-page="${cat.pageId}">
+          <i class="${cat.icon}"></i>
+          <h3>${cat.name}</h3>
+        </div>
+      `).join('');
+    }
+  }
+  
+  function renderRecentProjects() {
+    const container = document.getElementById('recentProjects');
+    if(container) {
+      container.innerHTML = projectsData.map(p => `
+        <div class="project-card">
+          <h4>${p.title}</h4>
+          <p>${p.desc.substring(0, 70)}</p>
+          <div class="project-budget">${p.budget}</div>
+          <a href="#" class="btn-sm" data-nav="projects">View Details</a>
+        </div>
+      `).join('');
+    }
+  }
+  
+  function renderFeaturedFreelancers() {
+    const container = document.getElementById('featuredFreelancers');
+    if(container) {
+      container.innerHTML = freelancersData.slice(0,3).map(f => `
+        <div class="freelancer-card">
+          <i class="fas fa-user-circle fa-2x"></i>
+          <h3>${f.name}</h3>
+          <p>${f.skill} ⭐ ${f.rating}</p>
+          <a href="#" class="btn-sm" data-nav="freelancers">View Profile</a>
+        </div>
+      `).join('');
+    }
+  }
+  
+  function attachCategoryEvents() {
+    document.querySelectorAll('.cat-card[data-page]').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const pageId = card.getAttribute('data-page');
+        if(pageId && pages[pageId]) navigateTo(pageId);
+        else if(pageId === 'aiDevelopment') navigateTo('aiDevelopment');
+        else navigateTo('projects');
+      });
+    });
+  }
+  
+  // Global navigation and page loader (simulating separate HTML files)
+  let currentPage = 'home';
+  
+  function navigateTo(pageId, updateHistory = true) {
+    if(!pages[pageId]) {
+      console.warn("Page missing, fallback home");
+      pageId = 'home';
+    }
+    currentPage = pageId;
+    const mainEl = document.getElementById('appRoot');
+    if(mainEl) {
+      const page = pages[pageId];
+      document.title = page.title;
+      mainEl.innerHTML = page.render();
+      if(page.afterRender) page.afterRender();
+      // re-attach data-nav links for internal navigation
+      attachGlobalNavLinks();
+      // Also attach search highlight simulation
+      attachSearchEvent();
+    }
+    if(updateHistory) {
+      window.history.pushState({ pageId }, '', `#${pageId}`);
+    }
+  }
+  
+  function attachGlobalNavLinks() {
+    // bind all [data-nav] attributes
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetPage = el.getAttribute('data-nav');
+        if(targetPage && pages[targetPage]) navigateTo(targetPage);
+        else if(targetPage === 'home') navigateTo('home');
+        else console.log("link nav");
+      });
+    });
+    // handle explore link, login/signup modals simulation
+    const exploreLink = document.getElementById('exploreLink');
+    if(exploreLink) exploreLink.onclick = (e) => { e.preventDefault(); navigateTo('projects'); };
+    const loginBtn = document.getElementById('loginBtn');
+    if(loginBtn) loginBtn.onclick = (e) => { e.preventDefault(); alert("🔐 Login modal (demo): email/password integration ready."); };
+    const signupBtn = document.getElementById('signupBtn');
+    if(signupBtn) signupBtn.onclick = (e) => { e.preventDefault(); alert("✨ Sign up to Skill Bridge — join as freelancer or client."); };
+  }
+  
+  function attachSearchEvent() {
+    const searchInput = document.getElementById('globalSearchInput');
+    if(searchInput && !searchInput._listener) {
+      searchInput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') {
+          const query = searchInput.value.trim();
+          if(query) alert(`🔎 Searching for "${query}" — showing relevant freelancers & projects (demo). In full version, results appear dynamically.`);
+          else alert("Please enter a skill, project or keyword.");
+        }
+      });
+      searchInput._listener = true;
+    }
+  }
+  
+  // initial load and back/forward support
+  window.addEventListener('load', () => {
+    const initialHash = window.location.hash.slice(1);
+    if(initialHash && pages[initialHash]) navigateTo(initialHash, false);
+    else navigateTo('home', false);
+    
+    // attach new-page creation ability: we can also add page programmatically using plus feature.
+    // As per requirement: "aap bhi new pages add krna lage to" – we provide dynamic addition.
+    window.addNewPage = (pageName, contentFunc) => {
+      const id = pageName.toLowerCase().replace(/\s/g, '');
+      if(!pages[id]) {
+        pages[id] = {
+          title: pageName,
+          render: () => `<div class="container" style="padding:50px"><h2>${pageName}</h2><div>${typeof contentFunc === 'function' ? contentFunc() : contentFunc}</div><a href="#" data-nav="home" class="btn-sm">← Home</a></div>`,
+          afterRender: () => attachGlobalNavLinks()
+        };
+        alert(`New page "${pageName}" added! You can access via custom navigation.`);
+        console.log(`New page created: ${id}`);
+      } else alert("Page already exists");
+    };
+    // example: uncomment to test new page: addNewPage("Innovation Challenges", "<p>Join monthly challenges win prizes</p>");
+  });
+  
+  window.addEventListener('popstate', (event) => {
+    if(event.state && event.state.pageId) navigateTo(event.state.pageId, false);
+    else {
+      const hash = window.location.hash.slice(1);
+      if(hash && pages[hash]) navigateTo(hash, false);
+      else navigateTo('home', false);
+    }
+  });
+  
+  // expose for console new page additions
+  window.skillBridge = { addNewPage: window.addNewPage, pages };
+</script>
+</body>
+</html>
